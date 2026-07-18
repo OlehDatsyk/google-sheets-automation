@@ -1,0 +1,108 @@
+{
+  "name": "Google Sheets AI Automation",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 24
+            }
+          ]
+        }
+      },
+      "id": "schedule-trigger",
+      "name": "Daily Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:8000/sheets/read",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"spreadsheet_id\": \"YOUR_SPREADSHEET_ID\",\n  \"sheet_name\": \"Sheet1\",\n  \"cell_range\": \"A1:D100\",\n  \"has_header\": true\n}",
+        "options": {}
+      },
+      "id": "read-sheet",
+      "name": "Read Spreadsheet",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:8000/reports/generate",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"spreadsheet_id\": \"YOUR_SPREADSHEET_ID\",\n  \"sheet_name\": \"Sheet1\",\n  \"report_type\": \"summary\",\n  \"title\": \"Daily Automated Report\"\n}",
+        "options": {}
+      },
+      "id": "generate-report",
+      "name": "Generate AI Report",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [700, 300]
+    },
+    {
+      "parameters": {
+        "fromEmail": "automation@example.com",
+        "toEmail": "team@example.com",
+        "subject": "Daily Sheets Report",
+        "text": "={{$json[\"content\"]}}",
+        "options": {}
+      },
+      "id": "send-email",
+      "name": "Email Report",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [940, 300]
+    }
+  ],
+  "connections": {
+    "Daily Schedule": {
+      "main": [
+        [
+          {
+            "node": "Read Spreadsheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Spreadsheet": {
+      "main": [
+        [
+          {
+            "node": "Generate AI Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate AI Report": {
+      "main": [
+        [
+          {
+            "node": "Email Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

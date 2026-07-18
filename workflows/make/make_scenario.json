@@ -1,0 +1,91 @@
+{
+  "name": "Google Sheets AI Automation",
+  "flow": [
+    {
+      "id": 1,
+      "module": "gateway:CustomWebHook",
+      "version": 1,
+      "metadata": {
+        "designer": { "x": 0, "y": 0 },
+        "restore": {},
+        "label": "Schedule / Manual Trigger"
+      }
+    },
+    {
+      "id": 2,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {},
+      "mapper": {
+        "url": "http://YOUR_SERVER_HOST:8000/sheets/read",
+        "method": "post",
+        "headers": [
+          { "name": "Content-Type", "value": "application/json" }
+        ],
+        "bodyType": "raw",
+        "parseResponse": true,
+        "contentType": "application/json",
+        "data": "{\n  \"spreadsheet_id\": \"YOUR_SPREADSHEET_ID\",\n  \"sheet_name\": \"Sheet1\",\n  \"cell_range\": \"A1:D100\",\n  \"has_header\": true\n}"
+      },
+      "metadata": {
+        "designer": { "x": 300, "y": 0 },
+        "label": "Read Spreadsheet"
+      }
+    },
+    {
+      "id": 3,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {},
+      "mapper": {
+        "url": "http://YOUR_SERVER_HOST:8000/reports/generate",
+        "method": "post",
+        "headers": [
+          { "name": "Content-Type", "value": "application/json" }
+        ],
+        "bodyType": "raw",
+        "parseResponse": true,
+        "contentType": "application/json",
+        "data": "{\n  \"spreadsheet_id\": \"YOUR_SPREADSHEET_ID\",\n  \"sheet_name\": \"Sheet1\",\n  \"report_type\": \"summary\",\n  \"title\": \"Daily Automated Report\"\n}"
+      },
+      "metadata": {
+        "designer": { "x": 600, "y": 0 },
+        "label": "Generate AI Report"
+      }
+    },
+    {
+      "id": 4,
+      "module": "email:ActionSendEmail",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "to": "team@example.com",
+        "subject": "Daily Sheets AI Report",
+        "content": "{{3.data.content}}"
+      },
+      "metadata": {
+        "designer": { "x": 900, "y": 0 },
+        "label": "Email Report"
+      }
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "sequential": true,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false
+    },
+    "designer": { "orphans": [] },
+    "zone": "eu1.make.com",
+    "notes": [
+      "Replace YOUR_SERVER_HOST and YOUR_SPREADSHEET_ID before importing.",
+      "Import via Make.com: Scenarios -> Create a new scenario -> ... menu -> Import Blueprint."
+    ]
+  }
+}
