@@ -3,9 +3,9 @@ setlocal enabledelayedexpansion
 title Google Sheets Automation - Startup
 cd /d "%~dp0"
 
-echo ============================================================
-echo   Google Sheets Automation - Windows Startup
-echo ============================================================
+echo ========================================================================
+echo   Google Sheets Automation - Windows Startup (Was made by Oleh Datsyk)
+echo ========================================================================
 echo.
 
 REM ------------------------------------------------------------------

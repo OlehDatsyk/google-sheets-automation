@@ -8,7 +8,7 @@ to be composed into larger automations (n8n, Zapier, Make, cron jobs, etc.).
 ```
 ┌─────────────────────────────────────────────────────────────┐
 │  API Layer (app/api)                                         │
-│  FastAPI routers — HTTP request/response, validation          │
+│  FastAPI routers - HTTP request/response, validation          │
 └───────────────────────────┬────────────────────────────────┘
                              │ depends on
 ┌───────────────────────────▼────────────────────────────────┐
@@ -31,14 +31,14 @@ to be composed into larger automations (n8n, Zapier, Make, cron jobs, etc.).
 └───────────────────────────────────────────────────────────────┘
 ```
 
-**Dependency rule:** outer layers (API) depend on inner layers (Services →
+**Dependency rule:** outer layers (API) depend on inner layers (Services ->
 Domain). The Domain layer never imports FastAPI, Google, or OpenAI code,
 which keeps business rules testable and portable.
 
 ## Why a REST API (and not a script)?
 
 Exposing the automation as HTTP endpoints means **any** automation tool that
-can make an HTTP request can drive it — including n8n, Zapier, Make, cron
+can make an HTTP request can drive it - including n8n, Zapier, Make, cron
 jobs, other backend services, or a simple `curl` command. This project does
 not lock you into any single automation platform.
 
@@ -46,21 +46,21 @@ not lock you into any single automation platform.
 
 ### 1. Scheduled Reporting
 ```
-[Schedule Trigger] → [POST /reports/generate] → [Send result via email/Slack]
+[Schedule Trigger] -> [POST /reports/generate] -> [Send result via email/Slack]
 ```
 Run every morning at 8am: read yesterday's data, generate an AI summary,
 email it to stakeholders.
 
 ### 2. Event-Driven Row Processing
 ```
-[Webhook/Form Submission] → [POST /sheets/write] → [POST /ai/analyze] → [POST /sheets/update-rows]
+[Webhook/Form Submission] -> [POST /sheets/write] -> [POST /ai/analyze] -> [POST /sheets/update-rows]
 ```
 New form submission lands a row in Sheets; AI analyzes it (e.g. sentiment,
 categorization); result is written back to the same row.
 
 ### 3. Alerting on Anomalies
 ```
-[Schedule Trigger] → [POST /sheets/read] → [Condition check] → [POST /ai/analyze] → [Notify]
+[Schedule Trigger] -> [POST /sheets/read] -> [Condition check] -> [POST /ai/analyze] -> [Notify]
 ```
 Periodically read KPI data; if a threshold is crossed, ask AI to explain the
 anomaly and notify a Slack channel.

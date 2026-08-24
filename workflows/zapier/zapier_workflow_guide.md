@@ -3,10 +3,10 @@
 > **Note:** Unlike n8n or Make, Zapier does not support importing a raw JSON
 > workflow file. Zaps are built through Zapier's UI (or shared via a
 > "Zap template" link from within your own Zapier account). This guide
-> walks you through recreating the automation manually — it takes about
+> walks you through recreating the automation manually - it takes about
 > 5 minutes.
 
-## Automation: Daily AI Sheet Report → Slack
+## Automation: Daily AI Sheet Report -> Slack
 
 ### Step 1: Create a new Zap
 
@@ -21,7 +21,7 @@
 | Event | Every Day |
 | Time of Day | 08:00 |
 
-### Step 3: Add Action 1 — Read the Spreadsheet
+### Step 3: Add Action 1 - Read the Spreadsheet
 
 | Setting | Value |
 |---------|-------|
@@ -32,7 +32,7 @@
 | Data | `spreadsheet_id`: `YOUR_SPREADSHEET_ID`, `sheet_name`: `Sheet1`, `cell_range`: `A1:D100`, `has_header`: `true` |
 | Headers | `Content-Type: application/json` |
 
-### Step 4: Add Action 2 — Generate AI Report
+### Step 4: Add Action 2 - Generate AI Report
 
 | Setting | Value |
 |---------|-------|
@@ -46,7 +46,7 @@
 Map the `spreadsheet_id` field from Step 1's trigger data if you want it
 dynamic.
 
-### Step 5: Add Action 3 — Post to Slack
+### Step 5: Add Action 3 - Post to Slack
 
 | Setting | Value |
 |---------|-------|
@@ -75,4 +75,4 @@ project locally for testing, use a tunneling tool such as
 [ngrok](https://ngrok.com/) (`ngrok http 8000`) and use the generated
 `https://xxxx.ngrok.app` URL in place of `http://YOUR_SERVER_HOST:8000`
 above. For production use, deploy the FastAPI app to a server with a public
-domain (see `README.md` → Deployment).
+domain (see `README.md` -> Deployment).

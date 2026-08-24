@@ -1,7 +1,7 @@
 # OAuth 2.0 Guide
 
 This document explains, in plain language, how this project authenticates
-with Google — no prior security background required.
+with Google - no prior security background required.
 
 ## Why OAuth?
 
@@ -9,7 +9,7 @@ Your Google account is protected. Instead of giving this application your
 Google password (which would be insecure and is not supported by Google),
 Google uses **OAuth 2.0**: a protocol where you explicitly grant this
 specific application permission to access specific data (in this case, your
-Sheets) — without ever sharing your password.
+Sheets) - without ever sharing your password.
 
 ## The Flow, Step by Step
 
@@ -35,7 +35,7 @@ Sheets) — without ever sharing your password.
 ```
 
 1. **The app requests access.** It knows *which* Google APIs it wants (in
-   `google_sheets_service.py`, this is the `SCOPES` list —
+   `google_sheets_service.py`, this is the `SCOPES` list -
    `https://www.googleapis.com/auth/spreadsheets`).
 2. **You approve in your browser.** Google shows a consent screen listing
    exactly what's being requested (read/write access to your Sheets).
@@ -63,7 +63,7 @@ Never share them or commit them to a public repository.
 
 If you only need read access, you can narrow this to
 `https://www.googleapis.com/auth/spreadsheets.readonly` in
-`app/services/google_sheets_service.py` — but write endpoints will then fail.
+`app/services/google_sheets_service.py` - but write endpoints will then fail.
 
 ## Revoking Access
 
