@@ -10,6 +10,8 @@ handlers, and route registration. Run with:
 from __future__ import annotations
 
 import logging
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -26,6 +28,21 @@ logger = logging.getLogger(__name__)
 
 settings = get_settings()
 
+
+@asynccontextmanager
+async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+    logger.info("%s v%s starting up (env=%s)", settings.app_name, __version__, settings.app_env)
+    if not settings.is_openai_configured:
+        logger.warning("OPENAI_API_KEY is not configured - AI endpoints will fail until it is set.")
+    if not settings.is_google_configured:
+        logger.warning(
+            "Google client secret not found at '%s' - Sheets endpoints will fail until "
+            "OAuth is configured. See docs/GOOGLE_CLOUD_SETUP.md.",
+            settings.google_client_secret_file,
+        )
+    yield
+
+
 app = FastAPI(
     title=settings.app_name,
     description=(
@@ -34,6 +51,7 @@ app = FastAPI(
         "summaries via a clean, modular REST API."
     ),
     version=__version__,
+    lifespan=lifespan,
 )
 
 app.add_middleware(
@@ -59,19 +77,6 @@ app.include_router(health.router)
 app.include_router(sheets.router)
 app.include_router(ai.router)
 app.include_router(reports.router)
-
-
-@app.on_event("startup")
-async def on_startup() -> None:
-    logger.info("%s v%s starting up (env=%s)", settings.app_name, __version__, settings.app_env)
-    if not settings.is_openai_configured:
-        logger.warning("OPENAI_API_KEY is not configured - AI endpoints will fail until it is set.")
-    if not settings.is_google_configured:
-        logger.warning(
-            "Google client secret not found at '%s' - Sheets endpoints will fail until "
-            "OAuth is configured. See docs/GOOGLE_CLOUD_SETUP.md.",
-            settings.google_client_secret_file,
-        )
 
 
 @app.get("/", tags=["Health"], summary="Root endpoint")
