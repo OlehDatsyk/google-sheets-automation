@@ -125,6 +125,9 @@ pip install -r requirements-dev.txt
 pytest
 ```
 
+The tests mock Google Sheets and OpenAI, so they run offline with no keys.
+GitHub Actions runs them on every push to `main` and every pull request.
+
 ## Project Structure
 
 ```
