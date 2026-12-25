@@ -7,5 +7,5 @@ google-api-python-client==2.157.0
 google-auth==2.37.0
 google-auth-oauthlib==1.2.1
 google-auth-httplib2==0.2.0
-openai==1.59.6
+openai==3.76.1
 python-multipart==0.0.37
